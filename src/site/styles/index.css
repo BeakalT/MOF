@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Libre Baskerville', 'Noto Serif Ethiopic', Georgia, 'Times New Roman', serif;
+  /* Brand tokens — names kept from the original project so every page picks them up */
+  --color-mof-navy: #0b1a35;
+  --color-mof-gold: #c9a55c;
+  --color-mof-green: #8c6620;
+  --color-mof-green-tint: #f3f5f8;
+  --color-mof-paper: #f6f7f9;
+  --color-mof-hero-paper: #faf7ee;
+  --color-mof-night: #071329;
+  --color-mof-ink2: #3a4756;
+  --color-mof-muted: #5b6775;
+  --color-mof-line: #e6e9ed;
+}
+
+:root {
+  --mof-accent: #8c6620;
+  --mof-radius: 4px;
+
+  /* Type system — English: Libre Baskerville (headings) + Manrope (text & UI).
+     Three weights only: 400 text, 600 links & navigation, 700 headings, buttons & labels. */
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fs-page-title: clamp(34px, 4vw, 54px);   /* inner page titles */
+  --fs-h2: clamp(30px, 3.2vw, 42px);          /* section titles */
+  --fs-h3-lg: clamp(24px, 2.2vw, 30px);       /* featured titles, sub-sections */
+  --fs-h3: 21px;                               /* card titles */
+  --fs-button: 15px;
+  --fs-label: 13px;                            /* eyebrows & kickers */
+  --fs-label-sm: 12px;                         /* in-component labels */
+  --fs-badge: 11px;                            /* file-type badges */
+  --ls-display: -.025em;
+  --ls-heading: -.015em;
+  --ls-label: .1em;
+  --ls-label-sm: .08em;
+  --lh-heading: 1.15;
+
+  /* Third colour: deep teal for structural separator lines. Gold stays for brand emphasis. */
+  --color-mof-teal: #2a7a72;
+  --color-mof-teal-light: #74b8ad;   /* the same line on dark backgrounds */
+  --mof-rule: var(--color-mof-teal);
+  --mof-motion-fast: 180ms;
+  --mof-motion-soft: 360ms;
+  --mof-ease: cubic-bezier(.2, .7, .3, 1);
+  --mof-reveal-distance: .75rem;
+}
+
+@layer base {
+  h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); letter-spacing: -.015em; }
+  button, input, select, textarea { font-family: var(--font-sans); }
+  button, a { touch-action: manipulation; }
+}
+
+@layer components {
+  .btn, .btn-primary, .btn-text, .more, .iconbtn, .nav-link, .seg button {
+    transition: color var(--mof-motion-fast) ease, background-color var(--mof-motion-fast) ease, border-color var(--mof-motion-fast) ease, box-shadow var(--mof-motion-fast) ease;
+  }
+  .btn-primary:focus-visible, .more:focus-visible, .iconbtn:focus-visible {
+    outline: 2px solid var(--mof-accent);
+    outline-offset: 4px;
+  }
+  .more .ico, .btn-text .ico { transition: transform var(--mof-motion-fast) var(--mof-ease); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .more:hover .ico, .btn-text:hover .ico { transform: translateX(3px); }
+  }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: #fff; color: var(--color-mof-navy); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; font-feature-settings: "ss01" off; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+
+::selection { background: #efe3c8; color: #0e1b2a; }
+:focus-visible { outline: 2px solid #8c6620; outline-offset: 3px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+[lang='am'] { font-family: 'Noto Sans Ethiopic', var(--font-sans); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Headings: one weight site-wide */
+h1, h2, h3 { font-weight: var(--fw-bold); font-family: var(--font-display); }
+h1 em { font-weight: var(--fw-bold); }
+
+/* One-time arrivals only: no looping, scroll hijacking, or hidden content. */
+@media (prefers-reduced-motion: no-preference) {
+  .mof-reveal-in {
+    animation: mof-soft-arrival calc(var(--mof-motion-soft) * 2) var(--mof-ease) backwards;
+    animation-delay: calc(var(--mof-reveal-stagger, 0) * var(--mof-motion-fast) / 2);
+  }
+  .mof-reveal-in h2::after {
+    transform-origin: left center;
+    animation: mof-gold-rule calc(var(--mof-motion-soft) * 2) var(--mof-ease) backwards;
+    animation-delay: calc(var(--mof-reveal-stagger, 0) * var(--mof-motion-fast) / 2);
+  }
+  .mof-reveal-in:focus-within { animation: none; }
+}
+@keyframes mof-soft-arrival {
+  from { opacity: .55; transform: translateY(var(--mof-reveal-distance)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mof-gold-rule {
+  from { transform: scaleX(.25); opacity: .5; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+/* Phones keep the header search: the design hid it below 700px, which left phone visitors no way to search the site. */
+@media (max-width: 700px) {
+  #root .hdr .iconbtn:not(.menu-toggle) { display: inline-grid; }
+}

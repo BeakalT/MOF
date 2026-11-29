@@ -1,0 +1,11 @@
+# Changes to these paths need a second reviewer (security-critical).
+/src/access/            @BeakalT
+/src/hooks/publishGuard.ts @BeakalT
+/src/collections/Users.ts  @BeakalT
+/src/lib/customCode.ts  @BeakalT
+/src/lib/uploadSafety.ts @BeakalT
+/src/lib/clientIp.ts    @BeakalT
+/src/proxy.ts           @BeakalT
+/next.config.ts         @BeakalT
+/Dockerfile             @BeakalT
+/.github/               @BeakalT
