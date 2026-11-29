@@ -77,3 +77,4 @@ playwright-report/
 # local tooling output (browser-test screenshots, editor plugin settings)
 .playwright-mcp/
 .caveman.json
+/dist/

@@ -11,7 +11,12 @@ services:
     build: .
     ports: ["3000:3000"]
     env_file: .env.production
-    volumes: ["web-data:/app/data"]
+    # public/img is gitignored (~736 MB). On the test host, put a copy next to
+    # this compose file (rsync or: tar xzf public-img.tar.gz -C public) then
+    # the mount below serves the photos. Without it, pages use the placeholder.
+    volumes:
+      - web-data:/app/data
+      - ./public/img:/app/public/img:ro
     depends_on:
       db: { condition: service_healthy }
       migrate: { condition: service_completed_successfully }
