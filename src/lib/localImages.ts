@@ -2,6 +2,10 @@ import fs from 'fs'
 import path from 'path'
 import { safeImageSrc } from './safeUrl'
 
+/** Shown when an image has no copy on this server. The content security policy allows same-site images only
+    (src/proxy.ts img-src 'self'), so an old-site or YouTube address would be blocked anyway. */
+export const IMG_PLACEHOLDER = '/images/placeholder-photo.svg'
+
 /* Images saved on this server (public/img, filled by scripts/fetch_images.py) are used instead of the old website's copies. */
 const IMG_ROOT = path.join(process.cwd(), 'public', 'img')
 let localImages: Set<string> | null = null
@@ -18,5 +22,5 @@ export function local(url?: string | null): string {
     const rel = path.join(u.hostname, decodeURIComponent(u.pathname))
     if (localImages.has(path.join(IMG_ROOT, rel))) return '/img/' + rel.split(path.sep).join('/')
   } catch { /* not a URL */ }
-  return safeImageSrc(url) || ''
+  return IMG_PLACEHOLDER // never a remote address: it would break the page's content security policy
 }

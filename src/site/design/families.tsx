@@ -326,7 +326,7 @@ export function VideoCard({ id, title, active, onPlay }: { id: string; title: st
           <iframe src={'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'} title={title} allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
         ) : (
           <button type="button" className="pf-poster" aria-label={'Play ' + title} onClick={onPlay}>
-            <img src={'/img/i.ytimg.com/vi/' + id + '/hqdefault.jpg'} alt="" loading="lazy" />
+            <img src={'/img/i.ytimg.com/vi/' + id + '/hqdefault.jpg'} alt="" loading="lazy" onError={(e) => { const img = e.currentTarget; if (!img.src.endsWith('/images/placeholder-photo.svg')) img.src = '/images/placeholder-photo.svg' }} />
             <span className="play pf-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg></span>
           </button>
         )}
