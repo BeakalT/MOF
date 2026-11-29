@@ -11,7 +11,8 @@ RUN apk add --no-cache libc6-compat tini
 WORKDIR /app
 
 FROM base AS deps
-COPY package.json package-lock.json ./
+# .npmrc carries legacy-peer-deps=true; without it npm ci refuses the lockfile
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
 
 FROM base AS builder

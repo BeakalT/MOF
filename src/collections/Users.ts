@@ -161,6 +161,11 @@ export const Users: CollectionConfig = {
       },
       auditChange,
     ],
+    beforeDelete: [
+      async ({ req, id }) => {
+        await req.payload.delete({ collection: 'notifications', where: { recipient: { equals: id } }, overrideAccess: true, req })
+      },
+    ],
     afterDelete: [auditDelete],
     afterLogin: [
       async ({ user, req }) => {
