@@ -87,3 +87,14 @@ First choice, no help needed: the person uses one of their own recovery codes at
 
 Locked out after failed sign-ins (every Super Admin locked)? A server operator runs `npx payload run scripts/unlock-account.ts admin@example.org`. It clears the password lock and the authenticator-code lock, and is written to the audit log. Keep at least two Super Admin accounts; name who may run this command in `LAUNCH-READINESS.md`.
 It clears the authenticator, unlocks the account and ends its sessions. The person signs in with their password and scans a new QR code. The reset is recorded in the audit log as "two-factor reset from the server console". Keep server access limited to the few people who may do this.
+
+## Test deploy on a cPanel server (Setup Node.js App)
+For a test site on a cPanel account that has **Setup Node.js App**, such as `mof.paz.ctw.temporary.site`. The test uses SQLite; production stays on PostgreSQL (§1–2). The account owner does every step that involves a password or secret.
+
+1. **App.** cPanel → Setup Node.js App → Create: Node 22 (at least 20.9), mode Production, application root `mof-app`, application URL the subdomain, startup file `app.js`. Note the `source …/activate` command the app page shows.
+2. **Code.** cPanel → Git Version Control → Create: clone `https://github.com/BeakalT/MOF.git` (branch `main`) into `mof-src`.
+3. **Environment.** On the app page, under Environment variables, the owner enters: `NODE_ENV=production`, `SITE_URL=https://mof.paz.ctw.temporary.site`, `PAYLOAD_SECRET` and `REVALIDATE_TOKEN` (each 32+ random characters), `DATABASE_URL=file:/home/<account>/mof-data/mof.db`, `TRUSTED_PROXY_HOPS=1`, and either the `SMTP_*` and `MAIL_FROM` values or `ALLOW_OUTBOX=true` (test only: emails are saved to a folder, not sent).
+4. **Build and install.** cPanel → Terminal: run the activate command, then `mkdir -p ~/mof-data && cd ~/mof-src && bash scripts/cpanel-deploy.sh ~/mof-app`. The build needs several GB of memory; if it is killed, raise the account's limits in WHM (a root step).
+5. **Content.** Put the same values as step 3 in `~/mof-src/.env` (the scripts read it; it is never committed), then in `~/mof-src`: `npx payload run scripts/import-mofed.ts`, then `npx payload run scripts/create-admin.ts` (you type the admin's email and password). Optional: `python3 scripts/fetch_images.py` and step 4 again to copy the images in (until then old-site photos show a placeholder), and the PDF import (header of `scripts/import-documents.ts`).
+6. **Open.** Press Restart on the app page after any environment change. Once the subdomain resolves, cPanel → SSL/TLS Status → Run AutoSSL for https.
+7. **Update.** Git Version Control → Manage → Update from Remote, then step 4 again.
