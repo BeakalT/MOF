@@ -22,6 +22,8 @@
 # misc
 .DS_Store
 *.pem
+# except public CA certificates the import scripts need (never private keys)
+!scripts/certs/*.pem
 
 # debug
 npm-debug.log*
