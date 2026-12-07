@@ -6,6 +6,19 @@ Ministry of Finance (Ethiopia) public website + staff admin. One Next.js 16 (App
 
 **Read `AGENTS.md` first** — it holds mandatory rules: this Next.js version has breaking changes (check `node_modules/next/dist/docs/` before writing Next code), and BoardUI design rules apply to the admin dashboard only. Deeper docs: `ARCHITECTURE.md` (why), `RUNBOOKS.md` (ops), `HANDBOOK.md` (editors).
 
+## Token budget (standing order)
+
+Applies to every Claude Code task (code, security, deploy, git, docs, debugging, audits, hosting, etc.).
+
+- Prefer the smallest useful reply. No task restatements, process narrations, or “here’s my plan” essays unless asked.
+- Do not re-read whole files you already have; use targeted reads/greps. Cap exploratory reading; stop once you can act.
+- One change set per turn when possible. Do not spawn broad multi-agent hunts or re-audit the whole project unless Kaka asked.
+- Screenshots / browser / Playwright only when verifying a visual fix you just made, or when Kaka asked. No screenshot tourism.
+- Never dump large file contents, build logs, or diffs into the chat; summarize and point to paths.
+- If stuck after two failed attempts, stop and ask one short question instead of looping.
+- Cowork / second tools: critic-only unless Kaka asked both to edit. Do not let two agents edit the same files.
+- Preserve existing public-site visual design; no redesign unless Kaka reopens that.
+
 ## Commands
 - `bash run.sh` — first-run setup (installs, fetches images, imports content, creates demo users, builds) then serves http://localhost:3200 (admin at `/admin`; demo sign-ins in `README.txt`)
 - `npm run dev` — dev server on :3200 once the DB exists (`npm run devsafe` clears `.next` first)
