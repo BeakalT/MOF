@@ -114,7 +114,10 @@ const letters = (t: string) => t.replace(/[^A-Za-z]/g, '')
 export const isNotice = (t: string) => { const l = letters(t); return l.length >= 60 && l.replace(/[^A-Z]/g, '').length / l.length >= 0.85 }
 const isCapsHeading = (t: string) => /[A-Z]{3}/.test(t) && t === t.toUpperCase()
 
-export function ReadingBlocks({ blocks, lede = false }: { blocks: Block[]; lede?: boolean }) {
+/** Dateline at the start of a press opener: "ADDIS ABABA – …" */
+const PLACE = /^([A-Z][A-Z\s.'’-]{1,48}?)\s*[–—-]\s+/
+
+export function ReadingBlocks({ blocks, lede = false, place = false }: { blocks: Block[]; lede?: boolean; place?: boolean }) {
   // consecutive list items become one list; consecutive notice paragraphs one band
   const runs: { kind: string; items: Block[] }[] = []
   for (const b of blocks) {
@@ -133,10 +136,21 @@ export function ReadingBlocks({ blocks, lede = false }: { blocks: Block[]; lede?
         if (r.kind === 'table') return (
           <div key={i} className="pf-table" tabIndex={0} role="region" aria-label="Table"><table><tbody>{(r.items[0].rows || []).map((row, ri) => <tr key={ri}>{row.map((cell, ci) => <td key={ci}>{cell}</td>)}</tr>)}</tbody></table></div>
         )
-        // Opening paragraph as lede when it has enough substance; press releases often run long.
-        const isLede = firstParagraph && r.items[0].text.length > 60 && r.items[0].text.length <= 720
+        const text = r.items[0].text
+        const isLede = firstParagraph && text.length > 60 && text.length <= 720
+        const m = place && firstParagraph ? text.match(PLACE) : null
         firstParagraph = false
-        return <p key={i} className={isLede ? 'pf-lede' : undefined}>{r.items[0].text}</p>
+        if (m) {
+          const rest = text.slice(m[0].length)
+          return (
+            <p key={i} className={isLede ? 'pf-lede pf-lede-place' : 'pf-lede-place'}>
+              <span className="pf-place">{m[1].trim()}</span>
+              <span className="pf-place-rule" aria-hidden="true" />
+              {rest}
+            </p>
+          )
+        }
+        return <p key={i} className={isLede ? 'pf-lede' : undefined}>{text}</p>
       })}
     </>
   )
