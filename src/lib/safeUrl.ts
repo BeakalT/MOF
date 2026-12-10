@@ -30,6 +30,17 @@ export const safeImageSrc = (u?: string | null): string | undefined => {
   const v = safeHref(u)
   return v && /^(https:\/\/|\/(?![/\\]))/i.test(v) ? v : undefined
 }
+
+/**
+ * Old Django filer thumbnails append `__WxH_q85_….jpg`. For those (and `/img/` mirrors of them), strip back to the
+ * original file. Do not strip Payload `/api/media/file/…` names: uploads from Telegram etc. often keep `__WxH…` in
+ * the real filename, and chopping it produces a path that is not on disk (500 for signed-in staff, 403 for visitors).
+ * Safe for client bundles (no Node APIs).
+ */
+export function fullImage(url: string): string {
+  if (!url || url.includes('/api/media/file/')) return url
+  return url.replace('/filer_public_thumbnails/', '/').replace(/__\d+x\d+.*$/, '')
+}
 /** Payload field validator for image address fields. */
 export const validateImageUrl = (v: unknown): true | string => (v == null || v === '' || (typeof v === 'string' && safeImageSrc(v)) ? true : 'Use an image address starting with https://, or upload the photo.')
 /** Payload field validator for a website field. */

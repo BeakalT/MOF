@@ -5,6 +5,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { ref, elRef, computed, watch, watchEffect, onMounted, onBeforeUnmount, onUnmounted, nextTick, reactive, shallowRef, useRoute, useRouter, RouterLink, Dyn, Transition, cx, sx, vb, vfor, ds } from './vue-compat'
 import { useSiteIndex, useSiteContent, useHomeMedia } from './site-data'
+import { fullImage } from '@/lib/safeUrl'
 import './App.css'
 import HomeMedia from './HomeMedia'
 import { CountUp } from './Motion'
@@ -266,10 +267,6 @@ const translatedNavigation = {
 };
 
 const normalizedNavPath = (path: string) => path.replace(/\/+$/, '') || '/';
-
-function fullImage(url: string) {
-  return url.replace('/filer_public_thumbnails/', '/').replace(/__\d+x\d+.*$/, '');
-}
 
 /* Budget at a glance — FY 2019 E.C. (2026/27). Total approved 7 July 2026; breakdown from the June 2026 budget proposal. */
 const stats = [{
