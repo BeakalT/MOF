@@ -6,6 +6,7 @@ import { Fragment, type ReactNode } from 'react'
 import { ref, elRef, computed, watch, watchEffect, onMounted, onBeforeUnmount, onUnmounted, nextTick, reactive, shallowRef, useRoute, useRouter, RouterLink, Dyn, Transition, cx, sx, vb, vfor, ds } from './vue-compat'
 import { useSiteIndex, useSiteContent, useHomeMedia } from './site-data'
 import { MERGES, PROGRAMMES, VMV_PARTS } from '@/lib/site-rules'
+import { fullImage } from '@/lib/safeUrl'
 import { CountUp } from './Motion'
 import { mmOval, mmUnder } from './App'
 import { ArchivedBiography, BudgetPanel, Ledger, PhotoAlbums, PhotoGrid, PortraitHeader, ProgrammeBody, ReadingBlocks, RelatedRows, VideoCard, cleanDocTitle, usePhotoViewer } from './families'
@@ -30,8 +31,6 @@ const splitNumbered = <T extends { kind: string; text: string }>(item: T): T[] =
 };
 
 const isLogo = (url?: string) => !url || /logo|mof\.png/i.test(url);
-
-const fullImage = (url: string) => url.replace('/filer_public_thumbnails/', '/').replace(/__\d+x\d+.*$/, '');
 
 const ledgerWaves = Array.from({
   length: 16
