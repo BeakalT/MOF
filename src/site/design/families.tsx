@@ -133,8 +133,8 @@ export function ReadingBlocks({ blocks, lede = false }: { blocks: Block[]; lede?
         if (r.kind === 'table') return (
           <div key={i} className="pf-table" tabIndex={0} role="region" aria-label="Table"><table><tbody>{(r.items[0].rows || []).map((row, ri) => <tr key={ri}>{row.map((cell, ci) => <td key={ci}>{cell}</td>)}</tr>)}</tbody></table></div>
         )
-        // only the opening paragraph can be the lede, and only when it is a short one
-        const isLede = firstParagraph && r.items[0].text.length > 60 && r.items[0].text.length <= 420
+        // Opening paragraph as lede when it has enough substance; press releases often run long.
+        const isLede = firstParagraph && r.items[0].text.length > 60 && r.items[0].text.length <= 720
         firstParagraph = false
         return <p key={i} className={isLede ? 'pf-lede' : undefined}>{r.items[0].text}</p>
       })}

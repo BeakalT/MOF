@@ -23,10 +23,85 @@
 #root .ph.pf-paper .ph-in { padding: 36px 0 44px; }
 
 /* Article header: date and "Ministry of Finance" above the title, in the reading column */
-#root .ph.pf-article .ph-in { max-width: 760px; padding-top: 32px; }
-#root .ph.pf-article .ph-title { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
-.pf-dateline { margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--pf-gold-deep); }
+#root .ph.pf-article .ph-in { max-width: 760px; padding-top: 40px; padding-bottom: 52px; }
+#root .ph.pf-article .ph-title { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+#root .ph.pf-article .ph-title::after { width: 72px; margin-top: 26px; }
+.pf-art-kicker { margin: 0 0 10px; }
+.pf-dateline { margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--pf-gold-deep); }
 .pf-dateline span { margin: 0 8px; color: #b9a170; }
+
+/* Article body: institutional press layout — lead photo wider than the reading column */
+#root .pf-art { position: relative; padding-bottom: 8px; }
+#root .pf-art-lead { margin: 0 0 40px; }
+#root .pf-art-lead img {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 0; background: #e8ecf1;
+  box-shadow: 0 0 0 1px rgba(11, 26, 53, .06);
+}
+#root .layout.pf-narrow .pf-art-lead {
+  width: min(100vw - 32px, 980px);
+  margin-left: calc(50% - min(50vw - 16px, 490px));
+  margin-right: calc(50% - min(50vw - 16px, 490px));
+}
+#root .pf-art-cap {
+  margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--pf-line);
+  font-size: 13.5px; line-height: 1.5; color: var(--pf-muted); max-width: 68ch;
+}
+#root .pf-art .pf-read { max-width: 68ch; }
+#root .pf-art .pf-read .pf-lede {
+  margin-bottom: 1.35em; padding-bottom: 1.2em; border-bottom: 1px solid var(--pf-line);
+  font-size: clamp(20px, 1.85vw, 24px); line-height: 1.55;
+}
+#root .pf-art-gallery { margin: 48px 0 8px; }
+#root .pf-art-gallery .pf-k { margin-bottom: 16px; }
+#root .pf-art-photos { margin-top: 4px; }
+#root .pf-art-foot {
+  display: flex; align-items: center; gap: 18px; margin-top: 56px; padding-top: 28px;
+  border-top: 1px solid var(--pf-line);
+}
+#root .pf-art-foot::before {
+  content: ""; width: 40px; height: 2px; flex: none; background: var(--pf-gold);
+}
+#root .pf-art-back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 15px; font-weight: 600; color: var(--pf-navy); text-decoration: none;
+  border-bottom: 1px solid #c9b48a; padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+#root .pf-art-back:hover { color: var(--pf-gold-deep); border-color: var(--pf-gold-deep); }
+
+/* Related stories under an article — paper band, same language as other families */
+#root .more.pf-more {
+  padding: 72px 0 88px;
+  background:
+    radial-gradient(ellipse 50% 80% at 0% 0%, rgba(201, 165, 92, .12), transparent 55%),
+    linear-gradient(180deg, var(--pf-paper), #fff 55%);
+  border-top: 1px solid var(--pf-line);
+}
+#root .more.pf-more .more-h { align-items: end; margin-bottom: 32px; }
+#root .more.pf-more .more-h h2 { margin: 6px 0 0; font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: -.01em; }
+#root .more.pf-more .pf-more-all {
+  font-size: 15px; font-weight: 600; color: var(--pf-gold-deep); text-decoration: none;
+  border-bottom: 1px solid rgba(140, 102, 32, .35); padding-bottom: 2px;
+}
+#root .more.pf-more .pf-more-all:hover { border-color: var(--pf-gold-deep); }
+#root .more.pf-more .news-card {
+  padding-bottom: 8px;
+  transition: transform .28s var(--pf-ease);
+}
+#root .more.pf-more .news-card:hover { transform: translateY(-3px); }
+#root .more.pf-more .news-img {
+  overflow: hidden; border-radius: 0; box-shadow: 0 0 0 1px rgba(11, 26, 53, .06);
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .more.pf-more .news-card { transition: none; }
+  #root .more.pf-more .news-card:hover { transform: none; }
+}
+@media (max-width: 720px) {
+  #root .layout.pf-narrow .pf-art-lead { width: 100%; margin-left: 0; margin-right: 0; }
+  #root .ph.pf-article .ph-in { padding-top: 28px; padding-bottom: 36px; }
+  #root .pf-art-foot { margin-top: 40px; }
+}
 
 /* Programme cover: deep navy with the programme's short name set large behind the full name */
 #root .ph.pf-cover .ph-in { position: relative; padding: 48px 0 60px; }

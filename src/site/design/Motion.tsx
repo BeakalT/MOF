@@ -47,7 +47,7 @@ export function CountUp({ text, ms = 1200, ...rest }: { text: string; ms?: numbe
 /* Homepage sections that fade up the first time they enter the view (the hero is already on screen). */
 const HOME = '#main-content > section:not(.hero):not(.vid-sec):not(.mm)'
 /* Inner pages: blocks after the first, and headings whose rule draws on arrival. */
-const INNER = 'main.main > :not(:first-child), .prose h2, .dir-head, .map-col h2, .bx-head, .mv, .duties, .related, .pf-prog-sec, .pf-year, .pf-dir-group, .pf-album, .pf-related, .pf-leaders, .pf-archive, .pf-read > h2, .ab-band:not(.ab-intro)'
+const INNER = 'main.main > :not(:first-child), .prose h2, .dir-head, .map-col h2, .bx-head, .mv, .duties, .related, .pf-prog-sec, .pf-year, .pf-dir-group, .pf-album, .pf-related, .pf-leaders, .pf-archive, .pf-read > h2, .pf-art-gallery, .pf-art-foot, .more.pf-more, .ab-band:not(.ab-intro)'
 /* Reform pages keep their own scroll story; they only get the shared arrival on the agenda's section heads and cards. */
 const REFORM = '.ra-sh, .ra-doc, .ra-areas'
 /* Photos that fade in once they have loaded. */

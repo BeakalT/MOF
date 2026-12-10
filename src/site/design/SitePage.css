@@ -151,9 +151,10 @@
 }
 .art[data-v-39f86b3d] { max-width: 820px; margin-inline: auto;
 }
+/* Lead photo + more band: finished look lives in families.css (.pf-art-*). Keep a light fallback here. */
 .art-lead[data-v-39f86b3d] { margin: 0 0 36px;
 }
-.art-lead img[data-v-39f86b3d] { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px;
+.art-lead img[data-v-39f86b3d] { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0;
 }
 .art .prose[data-v-39f86b3d] { max-width: none;
 }
