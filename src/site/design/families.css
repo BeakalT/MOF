@@ -26,7 +26,12 @@
 #root .ph.pf-article .ph-in { max-width: 760px; padding-top: 40px; padding-bottom: 52px; }
 #root .ph.pf-article .ph-title { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
 #root .ph.pf-article .ph-title::after { width: 72px; margin-top: 26px; }
-.pf-art-kicker { margin: 0 0 10px; }
+.pf-art-kicker {
+  display: inline-block; margin: 0 0 14px; padding: 6px 0 6px 12px;
+  border-left: 3px solid var(--pf-gold);
+  font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pf-gold-deep);
+}
 .pf-dateline { margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--pf-gold-deep); }
 .pf-dateline span { margin: 0 8px; color: #b9a170; }
 
