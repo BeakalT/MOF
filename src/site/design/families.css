@@ -23,15 +23,22 @@
 #root .ph.pf-paper .ph-in { padding: 36px 0 44px; }
 
 /* ========== News article — cleaned modern editorial (MoF navy/paper/gold) ========== */
+/* Keep shared paper header chrome (pattern, gold title rule, bottom hairline) like other inner pages */
 #root .ph.pf-article {
-  background: linear-gradient(180deg, var(--pf-paper) 0%, #fff 80%);
-  border-bottom: none;
+  color: var(--pf-navy);
+  background: linear-gradient(180deg, var(--pf-paper), #fff);
+  border-bottom: 1px solid var(--pf-line);
 }
-#root .ph.pf-article::after { display: none; }
+#root .ph.pf-article::before { opacity: .05; }
+#root .ph.pf-article::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--pf-gold-deep), var(--pf-gold) 30%, rgba(201,165,92,0) 70%);
+}
 #root .ph.pf-article .ph-in {
-  max-width: 720px; padding-top: 32px; padding-bottom: 24px;
+  max-width: 720px; padding: 36px 0 44px;
 }
-#root .ph.pf-article .crumbs { margin-bottom: 20px; }
+#root .ph.pf-article .crumbs { margin-bottom: 26px; color: var(--pf-muted); }
+#root .ph.pf-article .crumbs [aria-current] { color: var(--pf-navy); }
 #root .ph.pf-article .ph-title {
   max-width: 20ch;
   font-size: clamp(34px, 4.4vw, 50px);
@@ -39,7 +46,10 @@
   letter-spacing: -.022em;
   text-wrap: balance;
 }
-#root .ph.pf-article .ph-title::after { display: none; }
+#root .ph.pf-article .ph-title::after {
+  width: 56px; height: 2px; margin-top: 22px;
+  background: var(--pf-gold);
+}
 
 .pf-art-kicker {
   display: inline-block; margin: 0 0 14px;
@@ -193,7 +203,7 @@
   #root .more.pf-more .news-card:hover .news-img img { transform: none; }
 }
 @media (max-width: 720px) {
-  #root .ph.pf-article .ph-in { padding-top: 24px; padding-bottom: 18px; }
+  #root .ph.pf-article .ph-in { padding: 28px 0 36px; }
   #root .ph.pf-article .ph-title { max-width: none; font-size: clamp(28px, 8vw, 36px); }
   #root .pf-art-mast img { max-height: min(70vh, 640px); }
   #root .pf-art { padding-top: 22px; }
@@ -434,11 +444,18 @@ a.pf-dir-row:hover { background: #fbfaf6; }
 
 /* ---------- News archive listing (same cleaned editorial language as article) ---------- */
 #root .ph.pf-news-hero {
-  background: linear-gradient(180deg, var(--pf-paper) 0%, #fff 80%);
-  border-bottom: none;
+  color: var(--pf-navy);
+  background: linear-gradient(180deg, var(--pf-paper), #fff);
+  border-bottom: 1px solid var(--pf-line);
 }
-#root .ph.pf-news-hero::after { display: none; }
-#root .ph.pf-news-hero .ph-in { max-width: 720px; padding-top: 32px; padding-bottom: 24px; }
+#root .ph.pf-news-hero::before { opacity: .05; }
+#root .ph.pf-news-hero::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--pf-gold-deep), var(--pf-gold) 30%, rgba(201,165,92,0) 70%);
+}
+#root .ph.pf-news-hero .ph-in { max-width: 920px; padding: 36px 0 44px; }
+#root .ph.pf-news-hero .crumbs { color: var(--pf-muted); }
+#root .ph.pf-news-hero .crumbs [aria-current] { color: var(--pf-navy); }
 #root .ph.pf-news-hero .ph-title {
   max-width: 16ch;
   font-size: clamp(34px, 4.2vw, 48px);
@@ -446,13 +463,16 @@ a.pf-dir-row:hover { background: #fbfaf6; }
   letter-spacing: -.022em;
   text-wrap: balance;
 }
-#root .ph.pf-news-hero .ph-title::after { display: none; }
+#root .ph.pf-news-hero .ph-title::after {
+  width: 56px; height: 2px; margin-top: 22px;
+  background: var(--pf-gold);
+}
 #root .ph.pf-news-hero .ph-kicker {
-  margin: 0 0 14px;
-  font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  margin: 0 0 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   color: var(--pf-gold-deep);
 }
-#root .ph.pf-news-hero .ph-meta { margin-top: 14px; font-size: 15px; color: var(--pf-ink2); max-width: 42ch; }
+#root .ph.pf-news-hero .ph-meta { margin-top: 18px; font-size: 15px; color: var(--pf-muted); max-width: 42ch; }
 
 #root .pf-fam-news.layout { padding-top: 8px; background: #fff; }
 #root .pf-news { max-width: 1100px; margin-inline: auto; padding: 8px 0 40px; }
@@ -574,7 +594,7 @@ a.pf-dir-row:hover { background: #fbfaf6; }
   #root .pf-news .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 }
 @media (max-width: 720px) {
-  #root .ph.pf-news-hero .ph-in { padding-top: 24px; padding-bottom: 18px; }
+  #root .ph.pf-news-hero .ph-in { padding: 28px 0 36px; }
   #root .ph.pf-news-hero .ph-title { max-width: none; font-size: clamp(28px, 8vw, 36px); }
   #root .pf-news .news-grid { grid-template-columns: 1fr; gap: 28px; }
   #root .pf-news .news-lead .news-img img { max-height: min(50vh, 360px); }
