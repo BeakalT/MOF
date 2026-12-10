@@ -65,21 +65,24 @@
 #root .pf-art-meta time { color: var(--pf-navy); font-weight: 600; font-variant-numeric: tabular-nums; }
 #root .pf-art-meta span[aria-hidden] { margin: 0 8px; color: #c4b489; }
 
-/* Full-bleed lead + quiet credit on the white plane */
+/* Lead photo: full frame, no cover-crop (protects faces/bodies in official photos) */
 #root .pf-art-mast {
+  display: flex; flex-direction: column; align-items: stretch;
   margin: 0; width: 100%;
-  background: #fff;
-}
-#root .pf-art-mast img {
-  display: block; width: 100%;
-  height: clamp(240px, 44vw, 480px);
-  object-fit: cover; object-position: center 28%;
   background: var(--pf-navy);
 }
+#root .pf-art-mast img {
+  display: block;
+  width: auto; height: auto;
+  max-width: 100%;
+  max-height: min(78vh, 880px);
+  margin: 0 auto;
+  object-fit: contain; object-position: center center;
+}
 #root .pf-art-mast-credit {
-  max-width: 680px; margin: 0 auto;
-  padding: 10px 0 4px;
+  width: 100%; margin: 0; padding: 10px max(16px, calc((100% - 680px) / 2)) 4px;
   font-size: 12px; line-height: 1.4; color: var(--pf-muted);
+  background: #fff;
 }
 
 /* Body */
@@ -135,7 +138,15 @@
 }
 #root .pf-art-gallery .pf-k { margin-bottom: 14px; }
 #root .pf-art-photos { margin-top: 0; }
-#root .pf-art-photos .pf-frame { border-radius: 0; box-shadow: none; border: 1px solid rgba(11, 26, 53, .08); }
+#root .pf-art-photos .pf-frame {
+  aspect-ratio: auto; height: auto; border-radius: 0;
+  box-shadow: none; border: 1px solid rgba(11, 26, 53, .08);
+  background: var(--pf-paper); cursor: zoom-in;
+}
+#root .pf-art-photos .pf-frame img {
+  width: 100%; height: auto; max-height: min(70vh, 720px);
+  object-fit: contain; object-position: center;
+}
 
 #root .pf-art-foot {
   margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--pf-line);
@@ -184,7 +195,7 @@
 @media (max-width: 720px) {
   #root .ph.pf-article .ph-in { padding-top: 24px; padding-bottom: 18px; }
   #root .ph.pf-article .ph-title { max-width: none; font-size: clamp(28px, 8vw, 36px); }
-  #root .pf-art-mast img { height: min(52vw, 280px); min-height: 190px; }
+  #root .pf-art-mast img { max-height: min(70vh, 640px); }
   #root .pf-art { padding-top: 22px; }
   #root .pf-art-prose { font-size: 17px; }
   #root .more.pf-more { padding: 48px 0 64px; }
