@@ -22,9 +22,20 @@
 #root .ph.pf-paper .ph-meta { color: var(--pf-muted); }
 #root .ph.pf-paper .ph-in { padding: 36px 0 44px; }
 
-/* ========== News article — navy header like other MoF pages; cleaned body below ========== */
-/* Header uses default .ph navy + tibeb pattern + gold hairline; only tighten measure/type here */
-#root .ph.pf-article .ph-in { max-width: 760px; }
+/* ========== News article detail — paper header (rolled back from navy); cleaned body ========== */
+#root .ph.pf-article {
+  color: var(--pf-navy);
+  background: linear-gradient(180deg, var(--pf-paper), #fff);
+  border-bottom: 1px solid var(--pf-line);
+}
+#root .ph.pf-article::before { opacity: .05; }
+#root .ph.pf-article::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--pf-gold-deep), var(--pf-gold) 30%, rgba(201,165,92,0) 70%);
+}
+#root .ph.pf-article .ph-in { max-width: 720px; padding: 36px 0 44px; }
+#root .ph.pf-article .crumbs { margin-bottom: 26px; color: var(--pf-muted); }
+#root .ph.pf-article .crumbs [aria-current] { color: var(--pf-navy); }
 #root .ph.pf-article .ph-title {
   max-width: 20ch;
   font-size: clamp(34px, 4.4vw, 50px);
@@ -32,30 +43,34 @@
   letter-spacing: -.022em;
   text-wrap: balance;
 }
+#root .ph.pf-article .ph-title::after {
+  width: 56px; height: 2px; margin-top: 22px;
+  background: var(--pf-gold);
+}
 
 .pf-art-kicker {
   display: inline-block; margin: 0 0 14px;
-  font-size: 13px; line-height: 1.2; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase;
-  color: var(--pf-gold);
+  font-size: 12px; line-height: 1.2; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--pf-gold-deep);
 }
 
-/* Byline in the navy header — light type */
+/* Byline on paper header */
 #root .ph.pf-article .pf-art-byline {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
   margin-top: 20px; padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, .18);
+  border-top: 1px solid rgba(11, 26, 53, .1);
 }
 #root .ph.pf-article .pf-art-by {
-  margin: 0; font-size: 14px; color: #c8d1db;
+  margin: 0; font-size: 14px; color: var(--pf-ink2);
 }
-#root .ph.pf-article .pf-art-by span { font-weight: 700; color: #fff; }
+#root .ph.pf-article .pf-art-by span { font-weight: 700; color: var(--pf-navy); }
 #root .ph.pf-article .pf-art-meta {
   margin: 0; display: flex; flex-wrap: wrap; align-items: center;
-  font-size: 13px; color: #a9b6c4;
+  font-size: 13px; color: var(--pf-muted);
 }
-#root .ph.pf-article .pf-art-meta time { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
-#root .ph.pf-article .pf-art-meta span[aria-hidden] { margin: 0 8px; color: rgba(201, 165, 92, .7); }
+#root .ph.pf-article .pf-art-meta time { color: var(--pf-navy); font-weight: 600; font-variant-numeric: tabular-nums; }
+#root .ph.pf-article .pf-art-meta span[aria-hidden] { margin: 0 8px; color: #c4b489; }
 
 /* Lead photo: full frame, no cover-crop (protects faces/bodies in official photos) */
 #root .pf-art-mast {

@@ -1569,7 +1569,7 @@ const family = computed(() => {
   if (allDocuments.value.length && (realTextChars.value < 80 || directChildren.value.length)) return 'library';
   return 'reading';
 });
-const heroClass = computed(() => (({ article: 'pf-article', reading: 'pf-paper', news: 'pf-news-hero', leadership: 'pf-paper pf-hero-hide', programme: 'pf-cover', library: 'pf-ledger-hero' }) as Record<string, string>)[family.value] || '');
+const heroClass = computed(() => (({ article: 'pf-paper pf-article', reading: 'pf-paper', news: 'pf-news-hero', leadership: 'pf-paper pf-hero-hide', programme: 'pf-cover', library: 'pf-ledger-hero' }) as Record<string, string>)[family.value] || '');
 const layoutClass = computed(() => (['article', 'reading'].includes(family.value) ? 'pf-narrow' : 'pf-wide'));
 /* Directory: the existing groups, each directorate with its Amharic name from the organogram where one exists; empty pages are listed without a link. */
 const amName = (() => {
