@@ -69,7 +69,7 @@
 #root .pf-art-mast {
   display: flex; flex-direction: column; align-items: stretch;
   margin: 0; width: 100%;
-  background: var(--pf-navy);
+  background: #fff;
 }
 #root .pf-art-mast img {
   display: block;
