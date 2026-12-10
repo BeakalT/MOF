@@ -22,23 +22,9 @@
 #root .ph.pf-paper .ph-meta { color: var(--pf-muted); }
 #root .ph.pf-paper .ph-in { padding: 36px 0 44px; }
 
-/* ========== News article — cleaned modern editorial (MoF navy/paper/gold) ========== */
-/* Keep shared paper header chrome (pattern, gold title rule, bottom hairline) like other inner pages */
-#root .ph.pf-article {
-  color: var(--pf-navy);
-  background: linear-gradient(180deg, var(--pf-paper), #fff);
-  border-bottom: 1px solid var(--pf-line);
-}
-#root .ph.pf-article::before { opacity: .05; }
-#root .ph.pf-article::after {
-  height: 2px;
-  background: linear-gradient(90deg, var(--pf-gold-deep), var(--pf-gold) 30%, rgba(201,165,92,0) 70%);
-}
-#root .ph.pf-article .ph-in {
-  max-width: 720px; padding: 36px 0 44px;
-}
-#root .ph.pf-article .crumbs { margin-bottom: 26px; color: var(--pf-muted); }
-#root .ph.pf-article .crumbs [aria-current] { color: var(--pf-navy); }
+/* ========== News article — navy header like other MoF pages; cleaned body below ========== */
+/* Header uses default .ph navy + tibeb pattern + gold hairline; only tighten measure/type here */
+#root .ph.pf-article .ph-in { max-width: 760px; }
 #root .ph.pf-article .ph-title {
   max-width: 20ch;
   font-size: clamp(34px, 4.4vw, 50px);
@@ -46,34 +32,30 @@
   letter-spacing: -.022em;
   text-wrap: balance;
 }
-#root .ph.pf-article .ph-title::after {
-  width: 56px; height: 2px; margin-top: 22px;
-  background: var(--pf-gold);
-}
 
 .pf-art-kicker {
   display: inline-block; margin: 0 0 14px;
-  font-size: 12px; line-height: 1.2; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase;
-  color: var(--pf-gold-deep);
+  font-size: 13px; line-height: 1.2; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--pf-gold);
 }
 
-/* Byline under title — before the photograph */
-#root .pf-art-byline {
+/* Byline in the navy header — light type */
+#root .ph.pf-article .pf-art-byline {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
   margin-top: 20px; padding-top: 14px;
-  border-top: 1px solid rgba(11, 26, 53, .1);
+  border-top: 1px solid rgba(255, 255, 255, .18);
 }
-#root .pf-art-by {
-  margin: 0; font-size: 14px; color: var(--pf-ink2);
+#root .ph.pf-article .pf-art-by {
+  margin: 0; font-size: 14px; color: #c8d1db;
 }
-#root .pf-art-by span { font-weight: 700; color: var(--pf-navy); }
-#root .pf-art-meta {
+#root .ph.pf-article .pf-art-by span { font-weight: 700; color: #fff; }
+#root .ph.pf-article .pf-art-meta {
   margin: 0; display: flex; flex-wrap: wrap; align-items: center;
-  font-size: 13px; color: var(--pf-muted);
+  font-size: 13px; color: #a9b6c4;
 }
-#root .pf-art-meta time { color: var(--pf-navy); font-weight: 600; font-variant-numeric: tabular-nums; }
-#root .pf-art-meta span[aria-hidden] { margin: 0 8px; color: #c4b489; }
+#root .ph.pf-article .pf-art-meta time { color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+#root .ph.pf-article .pf-art-meta span[aria-hidden] { margin: 0 8px; color: rgba(201, 165, 92, .7); }
 
 /* Lead photo: full frame, no cover-crop (protects faces/bodies in official photos) */
 #root .pf-art-mast {
@@ -443,19 +425,8 @@
 a.pf-dir-row:hover { background: #fbfaf6; }
 
 /* ---------- News archive listing (same cleaned editorial language as article) ---------- */
-#root .ph.pf-news-hero {
-  color: var(--pf-navy);
-  background: linear-gradient(180deg, var(--pf-paper), #fff);
-  border-bottom: 1px solid var(--pf-line);
-}
-#root .ph.pf-news-hero::before { opacity: .05; }
-#root .ph.pf-news-hero::after {
-  height: 2px;
-  background: linear-gradient(90deg, var(--pf-gold-deep), var(--pf-gold) 30%, rgba(201,165,92,0) 70%);
-}
-#root .ph.pf-news-hero .ph-in { max-width: 920px; padding: 36px 0 44px; }
-#root .ph.pf-news-hero .crumbs { color: var(--pf-muted); }
-#root .ph.pf-news-hero .crumbs [aria-current] { color: var(--pf-navy); }
+/* News archive header: same navy .ph treatment as ministry/resources/contact */
+#root .ph.pf-news-hero .ph-in { max-width: 920px; }
 #root .ph.pf-news-hero .ph-title {
   max-width: 16ch;
   font-size: clamp(34px, 4.2vw, 48px);
@@ -463,16 +434,7 @@ a.pf-dir-row:hover { background: #fbfaf6; }
   letter-spacing: -.022em;
   text-wrap: balance;
 }
-#root .ph.pf-news-hero .ph-title::after {
-  width: 56px; height: 2px; margin-top: 22px;
-  background: var(--pf-gold);
-}
-#root .ph.pf-news-hero .ph-kicker {
-  margin: 0 0 12px;
-  font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--pf-gold-deep);
-}
-#root .ph.pf-news-hero .ph-meta { margin-top: 18px; font-size: 15px; color: var(--pf-muted); max-width: 42ch; }
+#root .ph.pf-news-hero .ph-meta { max-width: 46ch; }
 
 #root .pf-fam-news.layout { padding-top: 8px; background: #fff; }
 #root .pf-news { max-width: 1100px; margin-inline: auto; padding: 8px 0 40px; }
